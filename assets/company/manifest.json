@@ -1,0 +1,97 @@
+{
+ "note": "ABOUT 포토 갤러리 — 회사소개_마이크임팩트_2024_20240110.pdf 슬라이드에 삽입된 실제 현장 사진을 그대로 추출(통캡처·합성 없음).",
+ "sourcePdf": "회사소개_마이크임팩트_2024_20240110.pdf",
+ "generatedAt": "2026-12-23",
+ "photos": [
+  {
+   "slug": "cheongchun-festival",
+   "event": "청춘페스티벌",
+   "caption": "11회, 20만 명의 청춘이 함께한 봄 페스티벌 — 매년 5월, 난지 한강공원.",
+   "file": "assets/company/cheongchun-festival.webp",
+   "width": 1400,
+   "height": 933,
+   "source": {
+    "pdf": "회사소개_마이크임팩트_2024_20240110.pdf",
+    "page": 13,
+    "image_xref": 150,
+    "original": [
+     1493,
+     995
+    ]
+   },
+   "bytes": 257916
+  },
+  {
+   "slug": "grandmaster-class",
+   "event": "그랜드마스터클래스",
+   "caption": "‘중요한 것은 질문을 멈추지 않는 것이다’ — 5만 명의 지성인이 함께한 국내 최대 규모 컨퍼런스.",
+   "file": "assets/company/grandmaster-class.webp",
+   "width": 962,
+   "height": 637,
+   "source": {
+    "pdf": "회사소개_마이크임팩트_2024_20240110.pdf",
+    "page": 21,
+    "image_xref": 240,
+    "original": [
+     962,
+     637
+    ]
+   },
+   "bytes": 84038
+  },
+  {
+   "slug": "wonderwoman-festival",
+   "event": "원더우먼 페스티벌",
+   "caption": "국내 최초 여성 대상 페스티벌 — 매년 9월, 연세대 노천극장.",
+   "file": "assets/company/wonderwoman-festival.webp",
+   "width": 1200,
+   "height": 800,
+   "source": {
+    "pdf": "회사소개_마이크임팩트_2024_20240110.pdf",
+    "page": 19,
+    "image_xref": 213,
+    "original": [
+     1462,
+     975
+    ]
+   },
+   "bytes": 218922
+  },
+  {
+   "slug": "cheongchun-arena",
+   "event": "청춘아레나",
+   "caption": "전국 아레나 경기장에서 펼쳐지는 가을 힐링 콘서트 — 청춘 2만 명.",
+   "file": "assets/company/cheongchun-arena.webp",
+   "width": 1200,
+   "height": 800,
+   "source": {
+    "pdf": "회사소개_마이크임팩트_2024_20240110.pdf",
+    "page": 14,
+    "image_xref": 159,
+    "original": [
+     1459,
+     973
+    ]
+   },
+   "bytes": 220276
+  },
+  {
+   "slug": "grand-life-class",
+   "event": "인생수업 Grand Life Class",
+   "caption": "베스트셀러 저자와 함께하는 인생 토크 — 매년 11월, 정혜신·정여울·박재희·이석원 등.",
+   "file": "assets/company/grand-life-class.webp",
+   "width": 1200,
+   "height": 773,
+   "source": {
+    "pdf": "회사소개_마이크임팩트_2024_20240110.pdf",
+    "page": 23,
+    "image_xref": 263,
+    "original": [
+     1276,
+     822
+    ]
+   },
+   "bytes": 39824
+  }
+ ]
+}

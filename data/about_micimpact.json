@@ -1,0 +1,187 @@
+{
+ "_note": "ABOUT 마이크임팩트 섹션에 쓰인 사실의 출처 원장. Google Drive(han.dongheon@gmail.com)에서 실제 조회·다운로드한 회사 소개 문서에서 확인된 값만 기록했다. 확인되지 않은 수치는 넣지 않았다.",
+ "verifiedAt": "2026-12-23",
+ "driveLookup": {
+  "account": "han.dongheon@gmail.com",
+  "queries": [
+   "mimeType = 'application/vnd.google-apps.folder' and name contains '회사'",
+   "name contains '회사소개' and trashed = false",
+   "name contains '마이크임팩트' and trashed = false and modifiedTime > '2024-01-01T00:00:00'"
+  ],
+  "note": "'회사 소개'라는 정확한 이름의 폴더는 없었고, 마이크임팩트 회사 소개 문서는 아래 두 폴더·파일에서 확인했다."
+ },
+ "sources": [
+  {
+   "id": "1WCPcuBx-0kB9EVJcFLzybEyY05khGGI4",
+   "name": "회사소개_마이크임팩트_2024_20240110.pdf",
+   "mimeType": "application/pdf",
+   "modifiedTime": "2024-01-10T03:59:29.000Z",
+   "parents": [
+    "1Ts5RnQHsgioPdRZ0yebqRpJ1DsHy1xzE"
+   ],
+   "drivePath": "… / 02.기획서 / 회사소개_마이크임팩트_2024_20240110.pdf",
+   "pages": 28,
+   "usedFor": "설립 연도·비전·핵심 지표·대표 콘텐츠·네트워크 명사·마이크임팩트 스쿨·파트너 수·대표자",
+   "extracted": {
+    "page3": "마이크임팩트는 마이크로 세상에 긍정적 임팩트를 준다는 비전으로 2008년 설립되어 국내에 강연 문화를 처음으로 도입하여 새로운 문화 흐름을 만들고 100만명이 넘는 청춘이 마이크임팩트 컨텐츠에 참여하였습니다.",
+    "page4": {
+     "기획 제작 컨텐츠 수": "2,152",
+     "누적 참가자 수": "1,020,152명 (원문 표기 1020,152명)",
+     "강연 제공 기관 수": "1,457여개",
+     "네트워크 명사 수": "4,712명",
+     "언론 보도 수": "924회",
+     "참가자 만족도": "97%",
+     "문구": "10여년간 2천여개 컨텐츠 기획 및 제작, 5천여명의 명사 네트워크 구축 / “대한민국의 강연 문화를 열었다”"
+    },
+    "page5": "알랭 드 보통, 리처드 도킨슨, 말콤 글래드웰 등 해외 명사부터 이순재, 신동엽, 김태호 PD, 나영석 PD, 타블로, 유병재 등",
+    "p12_청춘페스티벌": "11회 진행, 20만 명의 청춘이 함께 / 매년 5월 토·일 · 난지 한강공원 · 청춘 3만 명",
+    "p14_청춘아레나": "매년 9-10월 · 전국 아레나 경기장 · 청춘 2만 명",
+    "p16_청춘랜드": "취향탐구페스티벌 · 매년 12-1월 · 킨텍스 · 청춘 5만 명",
+    "p18_청춘펍": "매년 4월·9월 저녁 · 옥상 · 청춘 2백 명",
+    "p19_원더우먼페스티벌": "국내 최초 여성 대상 페스티벌 · 매년 9월 · 연대 노천극장 · 여성 2만 명",
+    "p21_그랜드마스터클래스": "BIG QUESTION — 중요한 것은 질문을 멈추지 않는 것이다 / 알랭 드 보통·리처드 도킨슨·더글라스 케네디·이어령·이외수 등 / 5만 명의 지성인이 함께한 국내 최대 규모 컨퍼런스",
+    "p23_인생수업": "Grand Life Class · 매년 11월 · 대중 2천 명 · 정혜신·정여울·박재희·이석원 등",
+    "p25_더메디치": "THE MEDICI · 크리에이터 인사이트 파티 · 연 7월 · 크리에이터 2천 명",
+    "p9_마이크임팩트스쿨": "회원가입자 48,000+ · 누적 수강생 95,000+ · 누적 클래스 7,000+ · 수업 진행 강사 500+",
+    "p10_파트너": "마이크임팩트 컨텐츠 참여 기업 1,000+ 브랜드",
+    "p35": "대표 한동헌 · mike@micimpact.com · '세상을 바꾸는 이야기'"
+   }
+  },
+  {
+   "id": "1m3o3xBuMHVZupcC4QNFAzjQGbOo9tEQn",
+   "name": "컨텐츠소개_마이크임팩트_2024.pdf",
+   "mimeType": "application/pdf",
+   "modifiedTime": "2024-07-18T00:05:56.000Z",
+   "parents": [
+    "1OfkSXpgJ3GJbpwBW3jinq2SuuwdzqOQ9"
+   ],
+   "drivePath": "… / 03.소개 / 컨텐츠소개_마이크임팩트_2024.pdf",
+   "pages": 35,
+   "usedFor": "콘텐츠 라인업 교차 확인(청춘썸머나잇·청춘힙합페스타·더 메디치 등)",
+   "note": "2024.01 회사소개서와 일부 지표(누적 참가자 등)가 발간 시점에 따라 다름. 화면에는 2024.01 회사소개서 값을 기준으로 표기하고, 두 문서에서 공통으로 확인되는 정성 정보만 함께 사용했다."
+  },
+  {
+   "id": "1Gy56eKyEcilazchke8YfDouMhZwwCBDT",
+   "name": "회사소개_마이크임팩트_2019_v3.pdf",
+   "mimeType": "application/pdf",
+   "modifiedTime": "2022-11-08T23:18:07.000Z",
+   "parents": [
+    "1OfkSXpgJ3GJbpwBW3jinq2SuuwdzqOQ9"
+   ],
+   "drivePath": "… / 03.소개 / 회사소개_마이크임팩트_2019_v3.pdf",
+   "pages": 29,
+   "usedFor": "2019년 회사소개서(역사 대조용 — 화면에는 미사용)"
+  },
+  {
+   "id": "1upZphR3QC_7mAhBFfp5dFb-DhwjPOcQg",
+   "name": "25.회사소개 (폴더)",
+   "mimeType": "application/vnd.google-apps.folder",
+   "drivePath": "01.마이크임팩트 / micimpact / 25.회사소개",
+   "children": [
+    "회사소개_마이크임팩트_2019.pptx",
+    "회사소개_마이크임팩트_2019_v2.pptx",
+    "회사소개_마이크임팩트_2019_v3.pptx"
+   ],
+   "usedFor": "폴더 실조회 확인(2019년판만 보관)"
+  }
+ ],
+ "aboutSection": {
+  "founded": 2008,
+  "vision": "마이크로 세상에 긍정적 임팩트를 준다",
+  "claims": [
+   "국내 최초 강연 문화 콘텐츠 기업",
+   "100만 명이 넘는 청춘이 마이크임팩트 콘텐츠에 참여",
+   "10여 년간 2천여 개 콘텐츠 기획·제작, 5천여 명의 명사 네트워크",
+   "기획·제작 콘텐츠 2,152 · 누적 참가자 102만 명 · 강연 제공 기관 1,457여 곳 (2024.01 회사소개서 기준)",
+   "네트워크 명사 4,712명 · 언론 보도 924회 · 참가자 만족도 97% (2024.01 회사소개서 기준)"
+  ]
+ },
+ "heroStats": {
+  "_note": "메인 히어로 지표 스트립(카운트업)에 쓰는 값. 모두 출처가 확인된 수치만 넣었다 — 지어낸 수치 없음.",
+  "source": "회사소개_마이크임팩트_2024_20240110.pdf p4 (기획 제작 컨텐츠 수·누적 참가자 수·네트워크 명사 수) + 유튜브 @micimpacttv 인기순 1,748편 공개 표기 합산(meta.stats.archiveViewsSum 66,755,241 ≈ 6,675만); 네트워크 명사 항목은 2026-12-24 허브 로스터 5,008명(v8.0)으로 갱신",
+  "caption": "허브 로스터 5,008명(내부 460 + 외부 공개 큐레이션 4,548) · 2026-12-24 기준",
+  "items": [
+   {
+    "label": "네트워크 명사",
+    "count": 5008,
+    "suffix": "명",
+    "verbatim": "허브 로스터 5,008명 (2026-12-24 v8.0 기준 · 2024.01 회사소개서 원문 \"네트워크 명사 수 4,712명\" p4)"
+   },
+   {
+    "label": "누적 강연 청중",
+    "count": 1020152,
+    "suffix": "명",
+    "verbatim": "누적 참가자 수 1,020,152명 · 원문 표기 1020,152명 (p4)"
+   },
+   {
+    "label": "기획·제작 콘텐츠",
+    "count": 2152,
+    "suffix": "편+",
+    "verbatim": "기획 제작 컨텐츠 수 2,152편 (p4)"
+   },
+   {
+    "label": "유튜브 누적 조회수",
+    "count": 6675,
+    "suffix": "만+",
+    "verbatim": "유튜브 @micimpacttv 인기순 1,748편 공개 표기 합산 66,755,241 ≈ 6,675만 (약식 합계)"
+   }
+  ]
+ },
+ "gallery": {
+  "_note": "ABOUT 포토 갤러리 출처 원장 — 회사소개_마이크임팩트_2024_20240110.pdf 슬라이드에 삽입된 실제 현장 사진을 그대로 추출했다(통캡처·합성 없음).",
+  "sourcePdf": "회사소개_마이크임팩트_2024_20240110.pdf",
+  "manifest": "assets/company/manifest.json",
+  "photos": [
+   {
+    "slug": "cheongchun-festival",
+    "event": "청춘페스티벌",
+    "caption": "11회, 20만 명의 청춘이 함께한 봄 페스티벌 — 매년 5월, 난지 한강공원.",
+    "file": "assets/company/cheongchun-festival.webp",
+    "width": 1400,
+    "height": 933,
+    "page": 13,
+    "xref": 150
+   },
+   {
+    "slug": "grandmaster-class",
+    "event": "그랜드마스터클래스",
+    "caption": "‘중요한 것은 질문을 멈추지 않는 것이다’ — 5만 명의 지성인이 함께한 국내 최대 규모 컨퍼런스.",
+    "file": "assets/company/grandmaster-class.webp",
+    "width": 962,
+    "height": 637,
+    "page": 21,
+    "xref": 240
+   },
+   {
+    "slug": "wonderwoman-festival",
+    "event": "원더우먼 페스티벌",
+    "caption": "국내 최초 여성 대상 페스티벌 — 매년 9월, 연세대 노천극장.",
+    "file": "assets/company/wonderwoman-festival.webp",
+    "width": 1200,
+    "height": 800,
+    "page": 19,
+    "xref": 213
+   },
+   {
+    "slug": "cheongchun-arena",
+    "event": "청춘아레나",
+    "caption": "전국 아레나 경기장에서 펼쳐지는 가을 힐링 콘서트 — 청춘 2만 명.",
+    "file": "assets/company/cheongchun-arena.webp",
+    "width": 1200,
+    "height": 800,
+    "page": 14,
+    "xref": 159
+   },
+   {
+    "slug": "grand-life-class",
+    "event": "인생수업 Grand Life Class",
+    "caption": "베스트셀러 저자와 함께하는 인생 토크 — 매년 11월, 정혜신·정여울·박재희·이석원 등.",
+    "file": "assets/company/grand-life-class.webp",
+    "width": 1200,
+    "height": 773,
+    "page": 23,
+    "xref": 263
+   }
+  ]
+ }
+}
