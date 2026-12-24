@@ -6,14 +6,12 @@
   var empty = document.querySelector('[data-empty]');
   if (!btns.length || !rows.length) return;
 
-  var counts = { ALL: rows.length };
-  rows.forEach(function (r) {
-    var c = r.getAttribute('data-cat') || '';
-    counts[c] = (counts[c] || 0) + 1;
-  });
+  var known = {};
+  btns.forEach(function (b) { known[b.getAttribute('data-filter')] = true; });
+  known.ALL = true;
 
   function apply(cat, push) {
-    if (cat !== 'ALL' && !Object.prototype.hasOwnProperty.call(counts, cat)) cat = 'ALL';
+    if (!known[cat]) cat = 'ALL';
     var shown = 0;
     rows.forEach(function (r) {
       var ok = cat === 'ALL' || r.getAttribute('data-cat') === cat;
@@ -41,7 +39,7 @@
   var initial = 'ALL';
   try {
     var p = new URLSearchParams(window.location.search).get('cat');
-    if (p && Object.prototype.hasOwnProperty.call(counts, p)) initial = p;
+    if (p && known[p]) initial = p;
   } catch (err) { /* noop */ }
   apply(initial, false);
 })();
