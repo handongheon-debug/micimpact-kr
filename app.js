@@ -1168,13 +1168,13 @@
     return t;
   }
 
+  /* v9.1 — v68 프로필이 없는 외부 인물의 최후 폴백도 사람 말로만 만든다.
+     (크롤러 메모·“공개 채널 … 원본 링크로 연결합니다” 같은 기계식 문구 금지) */
   function v68ExternalFallback(e) {
     const lead = strOf(e.oneLineBio);
     const tabDef = (ENTRY_TYPES || []).find((x) => x.type === e.type) || {};
     const cat = strOf(e.tabCategory) || tabDef.label || '';
     const chan = strOf(e.youtubeChannelName);
-    const scopeTxt = e.youtubeChannelScope === 'personal_official' ? '본인·공식 채널'
-      : (e.youtubeChannelScope === 'featured_uploader' ? '방송·기관 업로드 채널' : '공개 채널');
     const vids = (e.videos || []).slice().sort((a, b) => (b.views || 0) - (a.views || 0));
     const seenT = new Set();
     const vidsClean = [];
@@ -1187,36 +1187,46 @@
       vidsClean.push({ title: t, views: Number(v.views) || 0 });
     });
     const titles = vidsClean.map((v) => v.title);
-    const tabKw = asList(e.tabKeywords).map(strOf).filter((k) => k && !isSlugKeyword(k));
-    const tabKwExtra = tabKw.filter((k) => k !== cat);
+    const kws = [];
+    const addKw = (k) => { const s2 = strOf(k); if (s2 && s2.length >= 2 && s2.length <= 16 && !isSlugKeyword(s2) && kws.indexOf(s2) === -1) kws.push(s2); };
+    asList(e.tabKeywords).forEach(addKw);
+    asList(e.keywords).forEach(addKw);
+    const kp = kws.slice(0, 2).join('·') || cat || '공개 프로필';
+    const n = vids.length;
+    const vs = Number(e.viewsSum) || 0;
+    const mx = Number(e.maxViews) || 0;
 
-    const lines = [];
-    if (cat) lines.push(cat + ' 분야' + (tabKwExtra.length ? ' · ' + tabKwExtra.join(' · ') : ''));
-    if (titles.length) lines.push('대표 영상 — ' + titles.slice(0, 2).map((t) => '「' + t + '」').join(' · '));
-    if (chan) lines.push('공개 채널 「' + chan + '」 (' + scopeTxt + ') · 대표 영상 ' + vids.length + '편');
-    e.summaryLines = lines.slice(0, 3);
+    e.summaryLines = [
+      (cat ? cat + ' 분야 — ' + kp + ' 주제' : kp + ' 주제'),
+      titles.length ? '대표 영상 「' + titles[0] + '」' + (mx ? ' — 최고 조회수 ' + fmtViews(mx) + '회' : '') : '',
+      n ? '영상 ' + n + '편' + (vs ? ' 누적 조회 ' + fmtViews(vs) + '회' : '') + (chan ? ' — 유튜브 「' + chan + '」' : '') : ''
+    ].filter(Boolean).slice(0, 3);
 
     e.bio = [
-      (chan ? '공개 채널 「' + chan + '」(' + scopeTxt + ')에서 확인된 ' : '') + '대표 영상 ' + vids.length + '편을 원본 링크로 연결합니다.',
-      titles.length ? '대표 영상 제목 — ' + titles.slice(0, 3).map((t) => '「' + t + '」').join(' · ') : ''
+      lead ? lead.replace(/[.。]$/, '') + '.' : '',
+      (cat ? cat + ' 분야에서 ' + kp + '를 주제로 활동해 왔다.' : ''),
+      (chan && titles.length ? '유튜브 채널 「' + chan + '」에 「' + titles[0] + '」 등의 영상이 올라와 있다.' : '')
+      + (mx ? ' 대표 영상의 최고 조회수는 ' + fmtInt(mx) + '회' + (vs ? ', 영상 ' + n + '편 누적 조회수는 ' + fmtInt(vs) + '회' : '') + '이다.' : '')
     ].filter(Boolean);
 
     e.topics = vidsClean.slice(0, 4).map((v) => ({ title: v.title, desc: v.views ? '조회수 ' + fmtInt(v.views) + '회' : '' }));
 
-    e.profileSummary = [];
-    if (cat) e.profileSummary.push('활동 분야 — ' + cat + (tabKwExtra.length ? ' · ' + tabKwExtra.join(' · ') : ''));
-    if (chan) e.profileSummary.push('공개 채널 — ' + chan + ' (' + scopeTxt + ')');
-    if (vids.length) e.profileSummary.push('대표 영상 — ' + vids.length + '편' + (e.viewsSum ? ' · 누적 조회 ' + fmtInt(e.viewsSum) + '회' : ''));
+    e.targetAudience = ['기업·기관 초청 강연', '컨퍼런스·포럼 세션', '대학·공공기관 특강'];
 
-    e.strengths = titles.length ? ['대표 영상 — 「' + titles[0] + '」' + (titles[1] ? ' · 「' + titles[1] + '」' : '')] : [];
+    e.profileSummary = []
+      .concat(cat ? ['활동 분야 — ' + cat] : [])
+      .concat(chan ? ['유튜브 채널 — ' + chan] : [])
+      .concat(n ? ['대표 영상 — ' + n + '편' + (mx ? ' · 최고 조회수 ' + fmtViews(mx) + '회' : '') + (vs ? ' · 누적 ' + fmtViews(vs) + '회' : '')] : []);
 
-    const kws = [];
-    const addKw = (k) => { const s = strOf(k); if (s && s.length >= 2 && s.length <= 16 && !isSlugKeyword(s) && kws.indexOf(s) === -1) kws.push(s); };
+    e.strengths = []
+      .concat(titles.length ? ['「' + titles[0] + '」 등 대표 영상으로 ' + kp + ' 주제를 전달'] : [])
+      .concat(vs ? ['영상 ' + n + '편 · 누적 조회 ' + fmtViews(vs) + '회'] : []);
+
+    const kwsOut = [];
     addKw(e.name);
-    tabKw.forEach(addKw);
+    kws.forEach(addKw);
     addKw(cat);
-    addKw(tabDef.label || '');
-    e.keywords = kws.slice(0, 10);
+    e.keywords = kwsOut.slice(0, 10);
     e.keywordCloud = e.keywords.map((k, i) => [k, i === 0 ? 3 : (i < 3 ? 2 : 1)]);
     e.overview = [lead].concat(e.summaryLines).join(' ');
   }
@@ -2278,7 +2288,11 @@
     return '[마이크임팩트 섭외 요청]\n' + wizSummaryLines().map((x) => x[0] + ': ' + x[1]).join('\n');
   }
 
-  function wizMailtoHref() {
+  /* v9.1 — 아이폰에서 mailto 가 iOS 메일 계정 추가 화면으로 이탈하는 문제 수정:
+     완료 화면의 주 버튼은 공식 구글 섭외 폼(연사명 자동 채움)을 새 창으로 연다. */
+  function wizInquiryHref() {
+    const url = inquiryUrl(WZ.personName);
+    if (url) return url;
     const subject = '[마이크임팩트 섭외 요청] ' + (WZ.personName || '인물 추천 요청') + ' — ' + (WZ.data.type || '행사');
     return 'mailto:' + (CFG.contactEmail || 'micimpact.info@gmail.com') +
       '?subject=' + encodeURIComponent(subject) +
@@ -2512,10 +2526,10 @@
         '<div class="wz-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 12.5l4.4 4.4L19 7.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
         '<p class="wz-done-kicker">섭외 요청 완료</p>' +
         '<h3 class="wz-q">요청이 정리되었습니다</h3>' +
-        '<p class="wz-q-sub">아래 내용을 복사하거나 메일로 바로 보내주세요. 담당자가 확인 후 연락드립니다.</p>' +
+        '<p class="wz-q-sub">공식 섭외 폼으로 바로 신청하거나, 아래 요청 내용을 복사해 보내주세요. 담당자가 확인 후 연락드립니다.</p>' +
         '<div class="wz-summary" aria-label="섭외 요청 요약"><dl>' + rows + '</dl></div>' +
         '<div class="wz-done-actions">' +
-          '<a class="wz-btn-primary wz-btn-blue" id="wz-mailto" href="' + esc(wizMailtoHref()) + '">메일로 바로 발송하기</a>' +
+          '<a class="wz-btn-primary wz-btn-blue" id="wz-mailto" href="' + esc(wizInquiryHref()) + '" target="_blank" rel="noopener">공식 섭외 폼으로 신청하기 <span aria-hidden="true">↗</span></a>' +
           '<button type="button" class="wz-btn-outline" id="wz-copy" data-wz="copy">요청 내용 복사</button>' +
         '</div>' +
         (alts ? '<section class="wz-alts" aria-label="' + esc(tc.wizardAltAria) + '">' +
@@ -3336,7 +3350,7 @@
       applyUrlParams: applyUrlParams,
       syncUrlParams: syncUrlParams,
       heroStats: function () { return HERO_STATS.slice(); },
-      wizard: { open: openWizard, close: closeWizard, state: WZ, alternatives: wizAlternatives, summaryText: wizSummaryText, mailto: wizMailtoHref },
+      wizard: { open: openWizard, close: closeWizard, state: WZ, alternatives: wizAlternatives, summaryText: wizSummaryText, inquiry: wizInquiryHref, mailto: wizInquiryHref },
       enriched: function () { return V68_ENRICHED; },
       CASTING_WEBHOOK_URL: CASTING_WEBHOOK_URL,
       countUp: countUpOne,
