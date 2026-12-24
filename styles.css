@@ -111,6 +111,7 @@ h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
 .header-link { color: var(--muted); font-size: 12.5px; letter-spacing: .02em; padding: 6px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
 .header-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
 .header-link span { font-family: var(--font-display); font-weight: 500; }
+.header-link--mag { color: var(--ink); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--radius); font-size: 13.5px; letter-spacing: .01em; transition: background .2s, color .2s, border-color .2s, transform .12s; }
 .btn-header {
@@ -892,6 +893,7 @@ h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
   .brand-sub { font-size: 10px; }
   .header-right { gap: 12px; }
   .header-link { display: none; }
+  .header-link--mag { display: inline-block; color: var(--ink); }
   .btn-header { height: 34px; padding: 0 14px; font-size: 12.5px; }
 
   .tabbar-inner { gap: 22px; }
