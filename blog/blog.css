@@ -137,12 +137,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   transition: transform 1s var(--ease), filter .6s var(--ease);
 }
 .row:hover .row-media img, .row-media:focus-visible img { transform: scale(1.035); filter: grayscale(1) contrast(1.08) brightness(.95); }
-.row-no {
-  position: absolute; left: 14px; top: 11px;
-  font-family: var(--display); font-size: 11.5px; font-weight: 700; letter-spacing: .2em; color: #fff;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, .65);
-}
 .row-body { min-width: 0; }
+.row-num {
+  font-family: var(--display); font-size: 11.5px; font-weight: 700; letter-spacing: .2em; color: var(--ink);
+  padding-right: 12px; border-right: 1px solid var(--line-strong); line-height: 1.2;
+}
 .row-meta {
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   font-family: var(--display); font-size: 11.5px; letter-spacing: .18em; color: var(--muted); text-transform: uppercase;
@@ -764,7 +763,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   padding: 2px 6px 1px; line-height: 1.45;
 }
 
-.scene-figure { margin: clamp(32px, 4.8vw, 60px) 0; max-width: 980px; }
+.scene-figure { margin: clamp(32px, 4.8vw, 60px) auto; width: 100%; max-width: none; }
 .scene-figure img {
   width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
   background: #0C0C0C; border: 1px solid var(--line-soft);
@@ -778,6 +777,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   flex: none; font-family: var(--display); font-size: 10px; font-weight: 700;
   letter-spacing: .2em; color: var(--muted); border: 1px solid var(--line-soft); padding: 2px 6px 1px;
   transform: translateY(-1px);
+}
+.scene-figure .sf-credit {
+  margin-left: auto; flex: none; font-family: var(--display); font-size: 10px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--faint); white-space: nowrap;
 }
 .lec-insights.is-cont, .lec-quote-list.is-cont { margin-top: 0; }
 .lec-insights.is-cont > .lec-ins:first-child { border-top: 1px solid var(--line-soft); }
@@ -819,9 +822,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 @media (max-width: 640px) {
-  .scene-figure { margin: 32px 0; }
-  .scene-figure figcaption { flex-direction: column; gap: 6px; font-size: .92rem; }
+  .scene-figure { margin: 32px auto; }
+  .scene-figure figcaption { flex-direction: column; align-items: flex-start; gap: 6px; font-size: .92rem; }
   .scene-figure .sf-no { transform: none; }
+  .scene-figure .sf-credit { margin-left: 0; white-space: normal; }
   .inline-booking-cta { margin: 34px 0; }
   .ibc-title { font-size: clamp(1.26rem, 5.4vw, 1.5rem); }
   .ibc-desc { font-size: .98rem; }
