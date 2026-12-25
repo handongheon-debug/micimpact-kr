@@ -1485,7 +1485,7 @@
       const meta = [b.author, b.publisher, b.year].filter(Boolean).join(' · ');
       return '<li><b>' + esc(b.title) + '</b>' + (meta ? '<span>' + esc(meta) + '</span>' : '') + '</li>';
     }).join('') + '</ul>';
-    const strengthsUL = (label) => '<h5 class="ov-acc-sub">' + esc(label || '강점') + '</h5><ul class="ov-strengths">' + strengths.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ul>';
+    const strengthsUL = (label) => (label ? '<h5 class="ov-acc-sub">' + esc(label) + '</h5>' : '') + '<ul class="ov-strengths">' + strengths.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ul>';
 
     (tc.accordions || TYPE_COPY.speaker.accordions).forEach((a) => {
       if (a.key === 'bio') {
@@ -1500,11 +1500,11 @@
       } else if (a.key === 'targets') {
         /* 보강 연사는 추천 행사 유형(recommended_for)을 위 벤토에 이미 노출 — 이 아코디언에는 강점만 남긴다 */
         const showTargets = targets.length && !recFor.length;
+        const accTitle = (!showTargets && a.strengthsLabel) ? a.strengthsLabel : a.title;
         let inner = '';
         if (showTargets) inner += '<ul class="ov-targets">' + targets.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>';
-        if (a.strengthsLabel && strengths.length) inner += strengthsUL(a.strengthsLabel);
+        if (a.strengthsLabel && strengths.length) inner += strengthsUL(accTitle === a.strengthsLabel ? '' : a.strengthsLabel);
         if (!inner) return;
-        const accTitle = (!showTargets && a.strengthsLabel) ? a.strengthsLabel : a.title;
         h += accordion('targets', esc(accTitle), inner);
       } else if (a.key === 'profile') {
         let inner = '';
