@@ -1400,13 +1400,17 @@
     })).filter((r) => r.quote);
     /* v9.2 — 1차 배치 보강 필드(2026-12-25): 에디토리얼 소개(summary) · 주요 강연 주제(key_topics) · 추천 행사 유형(recommended_for).
        해당 필드가 있는 연사에게만 렌더링하고, 없으면 기존 화면 그대로. */
-    const editorial = strOf(e.summary);
-    const keyTopicItems = asList(e.key_topics).map(strOf).filter(Boolean).map((t) => {
+    const editorialParas = asList(e.editorial).map(strOf).filter(Boolean);
+    const editorial = editorialParas.length ? editorialParas.join(' ') : strOf(e.summary);
+    const topicDetails = asList(e.topic_details).map(strOf).filter(Boolean);
+    const keyTopicItems = asList(e.key_topics).map(strOf).filter(Boolean).map((t, i) => {
       const hit = topics.filter((x) => x.title === t)[0];
-      return { title: t, desc: hit ? hit.desc : '' };
+      return { title: t, desc: topicDetails[i] || (hit ? hit.desc : '') };
     });
     const recFor = asList(e.recommended_for).map(strOf).filter(Boolean);
-    if (!lead && !lines.length && !topics.length && !profile.length && !books.length && !reviews.length && !strengths.length && !bioLines.length && !editorial && !keyTopicItems.length && !recFor.length) return '';
+    const scenarios = asList(e.scenarios).map(strOf).filter(Boolean);
+    const faqQ1 = strOf(e.faq_q1);
+    if (!lead && !lines.length && !topics.length && !profile.length && !books.length && !reviews.length && !strengths.length && !bioLines.length && !editorial && !keyTopicItems.length && !recFor.length && !scenarios.length && !faqQ1) return '';
 
     const reviewSrc = (r) => (r.source ? (r.url
       ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.source) + ' <span class="ov-src-ext">↗</span></a>'
@@ -1431,7 +1435,10 @@
     }
     /* ⓪-2 1차 배치 보강 — 에디토리얼 소개(summary) · 주요 강연 주제(key_topics) · 추천 행사 유형(recommended_for) */
     if (editorial) {
-      h += '<div class="ov-block ov-block--editorial"><h4 class="ov-label">에디토리얼 소개</h4><p class="ov-editorial-text">' + esc(editorial) + '</p></div>';
+      const edBody = editorialParas.length > 1
+        ? editorialParas.map((x) => '<p class="ov-editorial-text">' + esc(x) + '</p>').join('')
+        : '<p class="ov-editorial-text">' + esc(editorial) + '</p>';
+      h += '<div class="ov-block ov-block--editorial"><h4 class="ov-label">에디토리얼 소개</h4>' + edBody + '</div>';
     }
     if (keyTopicItems.length || recFor.length) {
       let bento = '';
@@ -1445,6 +1452,16 @@
           recFor.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
       }
       h += '<div class="ov-bento ov-bento--editorial">' + bento + '</div>';
+    }
+    if (scenarios.length) {
+      h += '<div class="ov-block"><h4 class="ov-label">섭외 시나리오</h4><ul class="ov-recfor">' +
+        scenarios.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
+    }
+    if (faqQ1) {
+      const fq = [['어떤 행사에 가장 잘 맞나요?', faqQ1]];
+      if (keyTopicItems.length) fq.push(['대표 강연 주제는 무엇인가요?', keyTopicItems.map((t) => t.title + (t.desc ? ' — ' + t.desc : '')).join(' / ')]);
+      h += '<div class="ov-block"><h4 class="ov-label">자주 묻는 질문</h4><dl class="ov-recfor">' +
+        fq.map((x) => '<dt><b>Q. ' + esc(x[0]) + '</b></dt><dd style="margin:0 0 8px;color:#aab">A. ' + esc(x[1]) + '</dd>').join('') + '</dl></div>';
     }
     /* ① 핵심 요약 — 3줄 (폴백 연사는 리드와 겹치지 않게 남은 줄 수만큼 라벨). 보강 연사는 에디토리얼 소개로 대체 */
     if (lines.length && !editorial) {
