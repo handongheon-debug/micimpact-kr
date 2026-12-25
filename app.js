@@ -2844,7 +2844,11 @@
     const kwP = get('kw') || get('keyword');
     const catP = get('cat') || get('category');
     const sortP = get('sort');
-    if (!speakerP && !tabP && !qP && !kwP && !catP && !sortP) return false;
+    /* 매거진(blog/) 섭외 버튼 직결용: ?book=1 (또는 ?wizard=1) → 섭외하기 위저드 즉시 오픈.
+       ?book=1&speaker={연사명} 이면 그 연사를 사전 선택한 채로 연다(상세 모달은 열지 않음). */
+    const bookP = (get('book') || get('wizard') || '').toLowerCase();
+    const wantWizard = bookP === '1' || bookP === 'true' || bookP === 'yes' || bookP === 'on';
+    if (!speakerP && !tabP && !qP && !kwP && !catP && !sortP && !wantWizard) return false;
 
     const sortResolved = resolveSortParam(sortP);
     if (sortResolved) state.sort = sortResolved;
@@ -2876,6 +2880,12 @@
 
     if (speakerP) {
       const e = findSpeaker(speakerP);
+      if (wantWizard) {
+        /* 모달("#/speaker/...") 없이 위저드만 단독으로 연다 — 연사가 로스터에 있으면 이름·id 사전 선택 */
+        if (e) openWizard({ name: e.name, id: e.id });
+        else openWizard({});
+        return true;
+      }
       const wantTab = (e && e.type) ? e.type : 'speaker';
       if (state.tab !== wantTab) setTab(wantTab, { updateHash: false, instant: true, keepQuery: true });
       else render();
@@ -2891,10 +2901,12 @@
           state.category = catResolved;
           render();
         }
+        if (wantWizard) openWizard({});
         return true;
       }
     }
     render();
+    if (wantWizard) { openWizard({}); return true; }
     return true;
   }
 
