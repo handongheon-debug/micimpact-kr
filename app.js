@@ -1,6 +1,6 @@
 /* ==========================================================================
    마이크임팩트 연사 허브 — app.js (v6.8.3 · v6.8.2 랭킹 + 인기 지수 0.35→0.8 — 관련 매칭 안에서 저명 연사 우선)
-   · 데이터: data/speakers_part1.json + data/speakers_part2.json  (v9.0 2분할 — GitHub 50MB 권장 한도 대응 · 스키마 v5.0 · sourceTier · bookingScore · keywordIndex)
+   · 데이터: data/speakers_part1~3.json  (v9.1 3분할 — GitHub 50MB 권장 한도 대응 · 스키마 v5.0 · sourceTier · bookingScore · keywordIndex)
    · 외부 링크: config.js (window.MICIMPACT_CONFIG)
    · AI 대화형 검색: 외부 LLM 호출 없이 브라우저에서 즉답하는 클라이언트 엔진
        질문 → (0.1초) 대화형 스레드: 질문 말풍선 · AI 브리핑 · 추천 연사 TOP 10(관련도 × 인기) · 후속 질문 3
@@ -409,7 +409,7 @@
 
   /* ------------------------------------------------------------------ */
   /* 3.5 v6.8.2 — 코퍼스 통계(IDF) · 검색 블롭                                 */
-  /*   질의 토큰이 데이터 전체(10,050명 · 6탭)에서 얼마나 희귀한 말인지로 가중한다.   */
+  /*   질의 토큰이 데이터 전체(11,445명 · 6탭)에서 얼마나 희귀한 말인지로 가중한다.   */
   /*   '문화'(흔함) ≪ '조직문화'·'AI'·'트로트'(좁음) — 탭·질의별 하드코딩 없이 자연 가중.  */
   /* ------------------------------------------------------------------ */
   const ENTRY_BLOB_CACHE = new WeakMap();
@@ -2394,7 +2394,7 @@
       '</button>';
   }
 
-  /* v6.8 — 이름·분야 검색(10,050명 로스터) → 최대 5명 */
+  /* v6.8 — 이름·분야 검색(11,445명 로스터) → 최대 5명 */
   function wizSearchPeople(term, limit) {
     const q = String(term == null ? '' : term).trim().toLowerCase();
     if (!q) return [];
@@ -2458,7 +2458,7 @@
   function wizRecommendHTML() {
     const list = wizRecommendMatches();
     if (!list.length) {
-      return '<p class="wz-pick-hint">분야 칩을 고르거나, 떠오르는 인물 이름을 적어주세요. 10,050명 로스터에서 3~5명을 바로 추천합니다.</p>';
+      return '<p class="wz-pick-hint">분야 칩을 고르거나, 떠오르는 인물 이름을 적어주세요. 11,445명 로스터에서 3~5명을 바로 추천합니다.</p>';
     }
     let head = '';
     if (strOf(WZ.refName)) {
@@ -2490,7 +2490,7 @@
   function wizSpecificStepHTML() {
     return '<p class="wz-kicker">Q1 · 특정 인물 섭외</p>' +
       '<h3 class="wz-q">어떤 분을 찾으시나요?</h3>' +
-      '<p class="wz-q-sub">이름 또는 분야를 입력하면 10,050명 로스터에서 바로 찾아드립니다.</p>' +
+      '<p class="wz-q-sub">이름 또는 분야를 입력하면 11,445명 로스터에서 바로 찾아드립니다.</p>' +
       '<form class="wz-person-form" id="wz-person-form" autocomplete="off">' +
         '<input class="wz-input" id="wz-person-input" type="text" placeholder="예: 고미숙, 임영웅, AI 강연" aria-label="인물 성함 또는 분야" maxlength="60" value="' + esc(WZ.searchTerm) + '">' +
         '<button type="submit" class="wz-btn-primary">찾기 <span aria-hidden="true">→</span></button>' +
@@ -3254,7 +3254,7 @@
        유튜브 @micimpacttv 인기순 1,748편 공개 표기 합산 66,755,241 ≈ 6,675만).
        파일을 못 불러오면 검증된 같은 값(HERO_STATS_FALLBACK)으로 그대로 표시한다. */
   const HERO_STATS_FALLBACK = [
-    { label: '네트워크 명사', count: 10050, suffix: '명' },
+    { label: '네트워크 명사', count: 11445, suffix: '명' },
     { label: '누적 강연 청중', count: 1020152, suffix: '명' },
     { label: '기획·제작 콘텐츠', count: 2152, suffix: '편+' },
     { label: '유튜브 누적 조회수', count: 6675, suffix: '만+' }
@@ -3331,15 +3331,20 @@
     try {
       /* v9.0 — GitHub 50MB 권장 한도 대응: 로스터를 2개 파일로 분할(part1 = meta + 전반부, part2 = 후반부).
          두 파일을 병렬로 받아 entries 를 순서대로 이어붙인다 — 로드 결과는 단일 파일 때와 100% 동일. */
-      const [res, res2] = await Promise.all([
-        fetch('data/speakers_part1.json', { cache: 'no-cache' }),
-        fetch('data/speakers_part2.json', { cache: 'no-cache' })
-      ]);
+      /* v9.1 — 로스터 3분할 대응: part1(meta + 전반부)을 먼저 받아 rosterStorage.parts 목록을 읽고,
+         나머지 part 를 병렬로 받아 entries 를 순서대로 이어붙인다(목록이 없으면 part2 로 폴백). */
+      const res = await fetch('data/speakers_part1.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      if (!res2.ok) throw new Error('HTTP ' + res2.status);
       DATA = await res.json();
-      const ROSTER_PART2 = await res2.json();
-      DATA.entries = (DATA.entries || []).concat(ROSTER_PART2.entries || []);
+      const rosterParts = (DATA.meta && DATA.meta.rosterStorage && Array.isArray(DATA.meta.rosterStorage.parts))
+        ? DATA.meta.rosterStorage.parts.filter((p) => p !== 'data/speakers_part1.json')
+        : ['data/speakers_part2.json'];
+      const restDocs = await Promise.all(rosterParts.map(async (p) => {
+        const r = await fetch(p, { cache: 'no-cache' });
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' (' + p + ')');
+        return r.json();
+      }));
+      DATA.entries = (DATA.entries || []).concat(...restDocs.map((d) => d.entries || []));
     } catch (err) {
       els.results.innerHTML = '<p class="noscript">데이터를 불러오지 못했습니다. 로컬 서버(예: python3 -m http.server)로 열었는지 확인해 주세요. (' + esc(err.message) + ')</p>';
       return;
@@ -3354,7 +3359,7 @@
         }
       }
     } catch (err) { /* about 파일을 못 불러오면 HERO_STATS_FALLBACK 사용 */ }
-    SPEAKERS = (DATA.entries || []); /* v6.5 — 6개 탭 10,050명 전체 로스터 (탭 필터는 matchAll 의 state.tab) */
+    SPEAKERS = (DATA.entries || []); /* v6.5 — 6개 탭 11,445명 전체 로스터 (탭 필터는 matchAll 의 state.tab) */
     CATS = DATA.meta.categories || [];
     CAT_LABEL = {}; CATS.forEach((c) => { CAT_LABEL[c.id] = c.label; });
     ENTRY_TYPES = DATA.meta.entryTypes || [{ type: 'speaker', label: '강연자', status: 'active', count: SPEAKERS.length }];
