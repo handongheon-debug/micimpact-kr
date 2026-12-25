@@ -1398,7 +1398,15 @@
     const reviews = asList(e.reviews).map((r) => (typeof r === 'string' ? { quote: r.trim(), source: '', url: '' } : {
       quote: strOf(r && r.quote), source: strOf(r && r.source), url: strOf(r && r.url),
     })).filter((r) => r.quote);
-    if (!lead && !lines.length && !topics.length && !profile.length && !books.length && !reviews.length && !strengths.length && !bioLines.length) return '';
+    /* v9.2 — 1차 배치 보강 필드(2026-12-25): 에디토리얼 소개(summary) · 주요 강연 주제(key_topics) · 추천 행사 유형(recommended_for).
+       해당 필드가 있는 연사에게만 렌더링하고, 없으면 기존 화면 그대로. */
+    const editorial = strOf(e.summary);
+    const keyTopicItems = asList(e.key_topics).map(strOf).filter(Boolean).map((t) => {
+      const hit = topics.filter((x) => x.title === t)[0];
+      return { title: t, desc: hit ? hit.desc : '' };
+    });
+    const recFor = asList(e.recommended_for).map(strOf).filter(Boolean);
+    if (!lead && !lines.length && !topics.length && !profile.length && !books.length && !reviews.length && !strengths.length && !bioLines.length && !editorial && !keyTopicItems.length && !recFor.length) return '';
 
     const reviewSrc = (r) => (r.source ? (r.url
       ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.source) + ' <span class="ov-src-ext">↗</span></a>'
@@ -1421,8 +1429,25 @@
     if (lead) {
       h += '<div class="ov-lead"><span class="ov-lead-kicker">' + esc(tc.leadLabel) + '</span><p class="ov-lead-text">' + esc(lead) + '</p></div>';
     }
-    /* ① 핵심 요약 — 3줄 (폴백 연사는 리드와 겹치지 않게 남은 줄 수만큼 라벨) */
-    if (lines.length) {
+    /* ⓪-2 1차 배치 보강 — 에디토리얼 소개(summary) · 주요 강연 주제(key_topics) · 추천 행사 유형(recommended_for) */
+    if (editorial) {
+      h += '<div class="ov-block ov-block--editorial"><h4 class="ov-label">에디토리얼 소개</h4><p class="ov-editorial-text">' + esc(editorial) + '</p></div>';
+    }
+    if (keyTopicItems.length || recFor.length) {
+      let bento = '';
+      if (keyTopicItems.length) {
+        bento += '<div class="ov-card ov-card--keytopics"><h4 class="ov-label">주요 강연 주제</h4><ol class="ov-keytopics">' +
+          keyTopicItems.map((t) => '<li><b class="ov-keytopic-title">' + esc(t.title) + '</b>' + (t.desc ? '<span class="ov-keytopic-desc">' + esc(t.desc) + '</span>' : '') + '</li>').join('') +
+          '</ol></div>';
+      }
+      if (recFor.length) {
+        bento += '<div class="ov-card ov-card--recfor"><h4 class="ov-label">추천 행사 유형</h4><ul class="ov-recfor">' +
+          recFor.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
+      }
+      h += '<div class="ov-bento ov-bento--editorial">' + bento + '</div>';
+    }
+    /* ① 핵심 요약 — 3줄 (폴백 연사는 리드와 겹치지 않게 남은 줄 수만큼 라벨). 보강 연사는 에디토리얼 소개로 대체 */
+    if (lines.length && !editorial) {
       h += '<div class="ov-block ov-block--summary"><h4 class="ov-label">' + lines.length + '줄 핵심 요약</h4><ol class="ov-lines">' +
         lines.map((l) => '<li><span>' + esc(l) + '</span></li>').join('') + '</ol></div>';
     }
@@ -1469,15 +1494,18 @@
         if (a.strengthsLabel && strengths.length) inner += strengthsUL(a.strengthsLabel);
         h += accordion('bio', esc(a.title), inner);
       } else if (a.key === 'topics') {
-        if (!topics.length) return;
+        if (!topics.length || keyTopicItems.length) return;
         h += accordion('topics', esc(a.title), '<ul class="ov-topics ov-topics--titled">' +
           topics.map((t) => '<li><b class="ov-topic-title">' + esc(t.title) + '</b>' + (t.desc ? '<span class="ov-topic-desc">' + esc(t.desc) + '</span>' : '') + '</li>').join('') + '</ul>');
       } else if (a.key === 'targets') {
+        /* 보강 연사는 추천 행사 유형(recommended_for)을 위 벤토에 이미 노출 — 이 아코디언에는 강점만 남긴다 */
+        const showTargets = targets.length && !recFor.length;
         let inner = '';
-        if (targets.length) inner += '<ul class="ov-targets">' + targets.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>';
+        if (showTargets) inner += '<ul class="ov-targets">' + targets.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>';
         if (a.strengthsLabel && strengths.length) inner += strengthsUL(a.strengthsLabel);
         if (!inner) return;
-        h += accordion('targets', esc(a.title), inner);
+        const accTitle = (!showTargets && a.strengthsLabel) ? a.strengthsLabel : a.title;
+        h += accordion('targets', esc(accTitle), inner);
       } else if (a.key === 'profile') {
         let inner = '';
         if (profile.length) inner += profileDL();

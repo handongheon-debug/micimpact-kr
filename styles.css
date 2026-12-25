@@ -2530,3 +2530,61 @@ body::after { opacity: .034; }
   .wz-pick-grid { grid-template-columns: 1fr; }
   .wz-pick-media { width: 96px; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   v9.2 — 01 개요: 1차 배치 에디토리얼 소개(summary) · 주요 강연 주제(key_topics) · 추천 행사 유형(recommended_for)
+   ══════════════════════════════════════════════════════════════════════ */
+.ov-block--editorial {
+  padding: 20px 22px 20px;
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .018) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 22px 50px -36px rgba(0, 0, 0, .95);
+}
+.ov-block--editorial .ov-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: 12px; padding: 6px 13px 6px 11px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .05em; color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, .24); border-radius: 999px;
+  background: rgba(255, 255, 255, .075);
+}
+.ov-block--editorial .ov-label::before { width: 12px; height: 2px; background: #FFFFFF; }
+.ov-editorial-text {
+  margin: 0; max-width: 68ch;
+  font-family: var(--font-sans); font-weight: 600;
+  font-size: clamp(17px, 1.5vw, 20px); line-height: 1.68; letter-spacing: -0.022em;
+  color: #F2F2F4; word-break: keep-all; text-wrap: pretty;
+}
+.ov-bento--editorial { margin-top: 14px; }
+.ov-bento--editorial .ov-card { padding: 18px 20px 16px; }
+.ov-bento--editorial .ov-label { margin-bottom: 10px; }
+.ov-keytopics { counter-reset: ovkt; }
+.ov-keytopics li {
+  counter-increment: ovkt; display: flex; gap: 12px; align-items: flex-start;
+  padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.ov-keytopics li:first-child { padding-top: 2px; }
+.ov-keytopics li:last-child { border-bottom: 0; padding-bottom: 0; }
+.ov-keytopics li::before {
+  content: counter(ovkt, decimal-leading-zero); flex: none; width: 22px; padding-top: 3px;
+  font-family: var(--font-display); font-weight: 500; font-size: 11px; letter-spacing: .04em;
+  color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.ov-keytopic-title { display: block; font-family: var(--font-sans); font-size: 15px; font-weight: 600; line-height: 1.5; letter-spacing: -0.015em; color: var(--ink); word-break: keep-all; }
+.ov-keytopic-desc { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.58; color: var(--muted); word-break: keep-all; }
+.ov-recfor li {
+  position: relative; padding: 9px 0 9px 16px; border-bottom: 1px solid rgba(255, 255, 255, .08);
+  font-size: 14px; line-height: 1.62; letter-spacing: -0.01em; color: var(--ink-2); word-break: keep-all;
+}
+.ov-recfor li:first-child { padding-top: 2px; }
+.ov-recfor li:last-child { border-bottom: 0; padding-bottom: 0; }
+.ov-recfor li::before { content: '—'; position: absolute; left: 0; top: 10px; font-size: 11px; color: var(--faint); }
+.ov-recfor li:first-child::before { top: 3px; }
+@media (max-width: 640px) {
+  .ov-block--editorial { padding: 15px 15px 15px; border-radius: 16px; }
+  .ov-block--editorial .ov-label { font-size: 11.5px; padding: 5px 11px 5px 9px; }
+  .ov-editorial-text { font-size: 15.5px; line-height: 1.66; }
+  .ov-bento--editorial .ov-card { padding: 15px 15px 13px; border-radius: 14px; }
+  .ov-keytopic-title { font-size: 14.5px; }
+  .ov-keytopic-desc { font-size: 12px; }
+  .ov-recfor li { font-size: 13.5px; }
+}
