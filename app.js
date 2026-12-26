@@ -409,7 +409,7 @@
 
   /* ------------------------------------------------------------------ */
   /* 3.5 v6.8.2 — 코퍼스 통계(IDF) · 검색 블롭                                 */
-  /*   질의 토큰이 데이터 전체(14,959명 · 6탭)에서 얼마나 희귀한 말인지로 가중한다.   */
+  /*   질의 토큰이 데이터 전체(15,039명 · 6탭)에서 얼마나 희귀한 말인지로 가중한다.   */
   /*   '문화'(흔함) ≪ '조직문화'·'AI'·'트로트'(좁음) — 탭·질의별 하드코딩 없이 자연 가중.  */
   /* ------------------------------------------------------------------ */
   const ENTRY_BLOB_CACHE = new WeakMap();
@@ -2411,7 +2411,7 @@
       '</button>';
   }
 
-  /* v6.8 — 이름·분야 검색(14,959명 로스터) → 최대 5명 */
+  /* v6.8 — 이름·분야 검색(15,039명 로스터) → 최대 5명 */
   function wizSearchPeople(term, limit) {
     const q = String(term == null ? '' : term).trim().toLowerCase();
     if (!q) return [];
@@ -2476,7 +2476,7 @@
   function wizRecommendHTML() {
     const list = wizRecommendMatches();
     if (!list.length) {
-      return '<p class="wz-pick-hint">분야 칩을 고르거나, 떠오르는 인물 이름을 적어주세요. 14,959명 로스터에서 3~5명을 바로 추천합니다.</p>';
+      return '<p class="wz-pick-hint">분야 칩을 고르거나, 떠오르는 인물 이름을 적어주세요. 15,039명 로스터에서 3~5명을 바로 추천합니다.</p>';
     }
     let head = '';
     if (strOf(WZ.refName)) {
@@ -2508,7 +2508,7 @@
   function wizSpecificStepHTML() {
     return '<p class="wz-kicker">Q1 · 특정 인물 섭외</p>' +
       '<h3 class="wz-q">어떤 분을 찾으시나요?</h3>' +
-      '<p class="wz-q-sub">이름 또는 분야를 입력하면 14,959명 로스터에서 바로 찾아드립니다.</p>' +
+      '<p class="wz-q-sub">이름 또는 분야를 입력하면 15,039명 로스터에서 바로 찾아드립니다.</p>' +
       '<form class="wz-person-form" id="wz-person-form" autocomplete="off">' +
         '<input class="wz-input" id="wz-person-input" type="text" placeholder="예: 고미숙, 임영웅, AI 강연" aria-label="인물 성함 또는 분야" maxlength="60" value="' + esc(WZ.searchTerm) + '">' +
         '<button type="submit" class="wz-btn-primary">찾기 <span aria-hidden="true">→</span></button>' +
@@ -3272,7 +3272,7 @@
        유튜브 @micimpacttv 인기순 1,748편 공개 표기 합산 66,755,241 ≈ 6,675만).
        파일을 못 불러오면 검증된 같은 값(HERO_STATS_FALLBACK)으로 그대로 표시한다. */
   const HERO_STATS_FALLBACK = [
-    { label: '네트워크 명사', count: 14959, suffix: '명' },
+    { label: '네트워크 명사', count: 15039, suffix: '명' },
     { label: '누적 강연 청중', count: 1020152, suffix: '명' },
     { label: '기획·제작 콘텐츠', count: 2152, suffix: '편+' },
     { label: '유튜브 누적 조회수', count: 6675, suffix: '만+' }
@@ -3377,7 +3377,7 @@
         }
       }
     } catch (err) { /* about 파일을 못 불러오면 HERO_STATS_FALLBACK 사용 */ }
-    SPEAKERS = (DATA.entries || []); /* v6.5 — 6개 탭 14,959명 전체 로스터 (탭 필터는 matchAll 의 state.tab) */
+    SPEAKERS = (DATA.entries || []); /* v6.5 — 6개 탭 15,039명 전체 로스터 (탭 필터는 matchAll 의 state.tab) */
     CATS = DATA.meta.categories || [];
     CAT_LABEL = {}; CATS.forEach((c) => { CAT_LABEL[c.id] = c.label; });
     ENTRY_TYPES = DATA.meta.entryTypes || [{ type: 'speaker', label: '강연자', status: 'active', count: SPEAKERS.length }];
