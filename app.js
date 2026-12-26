@@ -409,7 +409,7 @@
 
   /* ------------------------------------------------------------------ */
   /* 3.5 v6.8.2 — 코퍼스 통계(IDF) · 검색 블롭                                 */
-  /*   질의 토큰이 데이터 전체(14,970명 · 6탭)에서 얼마나 희귀한 말인지로 가중한다.   */
+  /*   질의 토큰이 데이터 전체(14,960명 · 6탭)에서 얼마나 희귀한 말인지로 가중한다.   */
   /*   '문화'(흔함) ≪ '조직문화'·'AI'·'트로트'(좁음) — 탭·질의별 하드코딩 없이 자연 가중.  */
   /* ------------------------------------------------------------------ */
   const ENTRY_BLOB_CACHE = new WeakMap();
@@ -1353,7 +1353,7 @@
           '<p class="card-bio' + (bio ? '' : ' card-bio--empty') + '">' + esc(bio) + '</p>' +
           '<div class="card-actions">' +
             '<div class="ca-row">' +
-              '<button type="button" class="card-link card-link--primary" data-act="wizard" data-name="' + esc(e.name) + '" data-id="' + esc(e.id) + '">섭외 문의 ' + ARROW + '</button>' +
+              (e.noBooking ? '' : '<button type="button" class="card-link card-link--primary" data-act="wizard" data-name="' + esc(e.name) + '" data-id="' + esc(e.id) + '">섭외 문의 ' + ARROW + '</button>') +
               '<a class="card-link card-link--ghost" href="#/speaker/' + encodeURIComponent(e.id) + '">상세 보기</a>' +
             '</div>' +
           '</div>' +
@@ -1714,10 +1714,10 @@
 
     const actionsHTML =
       '<div class="act-stack">' +
-        '<button type="button" class="act-primary" data-act="wizard" data-name="' + esc(e.name) + '" data-id="' + esc(e.id) + '">' +
+        (e.noBooking ? '' : '<button type="button" class="act-primary" data-act="wizard" data-name="' + esc(e.name) + '" data-id="' + esc(e.id) + '">' +
           '<span class="act-primary-main"><span>섭외 문의</span><span class="act-arw">→</span></span>' +
           '<span class="act-primary-sub">' + esc(tc.ctaSub) + '</span>' +
-        '</button>' +
+        '</button>') +
         '<div class="act-grid">' +
           playCardHTML +
           '<a class="act-card" href="' + esc(CFG.gmc2027Url) + '" target="_blank" rel="noopener">' +
@@ -2212,7 +2212,7 @@
     els.modalRoot.innerHTML = modalHTML(e);
     wireModalHeroImage(els.modalRoot);
     document.body.classList.add('no-scroll', 'modal-open');
-    setFloatCtx(e.name, e.id);
+    if (e.noBooking) setFloatCtx(null); else setFloatCtx(e.name, e.id);
     const panel = $('.modal-panel', els.modalRoot);
     if (panel) panel.focus({ preventScroll: true });
     const want = '#/speaker/' + encodeURIComponent(e.id);
@@ -2298,8 +2298,13 @@
     }
   }
 
+  /* 기록으로만 남기는 인물(noBooking)은 섭외 요청 대상에서 제외한다 */
+  function bookable(e) { return !e.noBooking; }
+
   function openWizard(opts) {
     opts = opts || {};
+    const pre = SPEAKERS.find((e) => (opts.id ? e.id === opts.id : !!opts.name && e.name === opts.name));
+    if (pre && !bookable(pre)) opts = {};
     if (!WZ.open) WZ.lastFocus = document.activeElement;
     wizReset(opts.name || '', opts.id || '');
     WZ.open = true;
@@ -2364,11 +2369,11 @@
     const excludeId = person ? person.id : null;
     const seen = new Set(excludeId ? [excludeId] : []);
     const out = cat
-      ? SPEAKERS.filter((e) => e.type === tab && e.tabCategory === cat && !seen.has(e.id)).slice().sort((a, b) => bookingScore(b) - bookingScore(a))
+      ? SPEAKERS.filter((e) => bookable(e) && e.type === tab && e.tabCategory === cat && !seen.has(e.id)).slice().sort((a, b) => bookingScore(b) - bookingScore(a))
       : [];
     out.forEach((e) => seen.add(e.id));
     if (out.length < 3) {
-      const rest = SPEAKERS.filter((e) => e.type === tab && !seen.has(e.id)).slice().sort((a, b) => bookingScore(b) - bookingScore(a));
+      const rest = SPEAKERS.filter((e) => bookable(e) && e.type === tab && !seen.has(e.id)).slice().sort((a, b) => bookingScore(b) - bookingScore(a));
       for (let i = 0; i < rest.length && out.length < 3; i++) { out.push(rest[i]); seen.add(rest[i].id); }
     }
     return out.slice(0, 3);
@@ -2406,12 +2411,13 @@
       '</button>';
   }
 
-  /* v6.8 — 이름·분야 검색(14,970명 로스터) → 최대 5명 */
+  /* v6.8 — 이름·분야 검색(14,960명 로스터) → 최대 5명 */
   function wizSearchPeople(term, limit) {
     const q = String(term == null ? '' : term).trim().toLowerCase();
     if (!q) return [];
     const out = [];
     SPEAKERS.forEach((e) => {
+      if (!bookable(e)) return;
       let s = 0;
       const nm = String(e.name || '').toLowerCase();
       if (nm === q) s = 100;
@@ -2458,7 +2464,7 @@
     if (!field && !ref) return [];
     const typeFilter = field || (ref ? ref.type : '');
     const refCat = ref ? strOf(ref.tabCategory) : '';
-    const pool = SPEAKERS.filter((e) => (!typeFilter || e.type === typeFilter) && (!ref || e.id !== ref.id));
+    const pool = SPEAKERS.filter((e) => bookable(e) && (!typeFilter || e.type === typeFilter) && (!ref || e.id !== ref.id));
     pool.sort((a, b) => {
       const ac = refCat && a.tabCategory === refCat ? 0 : 1;
       const bc = refCat && b.tabCategory === refCat ? 0 : 1;
@@ -2470,7 +2476,7 @@
   function wizRecommendHTML() {
     const list = wizRecommendMatches();
     if (!list.length) {
-      return '<p class="wz-pick-hint">분야 칩을 고르거나, 떠오르는 인물 이름을 적어주세요. 14,970명 로스터에서 3~5명을 바로 추천합니다.</p>';
+      return '<p class="wz-pick-hint">분야 칩을 고르거나, 떠오르는 인물 이름을 적어주세요. 14,960명 로스터에서 3~5명을 바로 추천합니다.</p>';
     }
     let head = '';
     if (strOf(WZ.refName)) {
@@ -2502,7 +2508,7 @@
   function wizSpecificStepHTML() {
     return '<p class="wz-kicker">Q1 · 특정 인물 섭외</p>' +
       '<h3 class="wz-q">어떤 분을 찾으시나요?</h3>' +
-      '<p class="wz-q-sub">이름 또는 분야를 입력하면 14,970명 로스터에서 바로 찾아드립니다.</p>' +
+      '<p class="wz-q-sub">이름 또는 분야를 입력하면 14,960명 로스터에서 바로 찾아드립니다.</p>' +
       '<form class="wz-person-form" id="wz-person-form" autocomplete="off">' +
         '<input class="wz-input" id="wz-person-input" type="text" placeholder="예: 고미숙, 임영웅, AI 강연" aria-label="인물 성함 또는 분야" maxlength="60" value="' + esc(WZ.searchTerm) + '">' +
         '<button type="submit" class="wz-btn-primary">찾기 <span aria-hidden="true">→</span></button>' +
@@ -3266,7 +3272,7 @@
        유튜브 @micimpacttv 인기순 1,748편 공개 표기 합산 66,755,241 ≈ 6,675만).
        파일을 못 불러오면 검증된 같은 값(HERO_STATS_FALLBACK)으로 그대로 표시한다. */
   const HERO_STATS_FALLBACK = [
-    { label: '네트워크 명사', count: 14970, suffix: '명' },
+    { label: '네트워크 명사', count: 14960, suffix: '명' },
     { label: '누적 강연 청중', count: 1020152, suffix: '명' },
     { label: '기획·제작 콘텐츠', count: 2152, suffix: '편+' },
     { label: '유튜브 누적 조회수', count: 6675, suffix: '만+' }
@@ -3371,7 +3377,7 @@
         }
       }
     } catch (err) { /* about 파일을 못 불러오면 HERO_STATS_FALLBACK 사용 */ }
-    SPEAKERS = (DATA.entries || []); /* v6.5 — 6개 탭 14,970명 전체 로스터 (탭 필터는 matchAll 의 state.tab) */
+    SPEAKERS = (DATA.entries || []); /* v6.5 — 6개 탭 14,960명 전체 로스터 (탭 필터는 matchAll 의 state.tab) */
     CATS = DATA.meta.categories || [];
     CAT_LABEL = {}; CATS.forEach((c) => { CAT_LABEL[c.id] = c.label; });
     ENTRY_TYPES = DATA.meta.entryTypes || [{ type: 'speaker', label: '강연자', status: 'active', count: SPEAKERS.length }];
