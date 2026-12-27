@@ -96,7 +96,7 @@
   const TAB_KW_CACHE = {};  // 탭별 keywordIndex 캐시
   const TAB_KW_LIMIT = 16;  // 비(非)강연자 탭의 핵심 키워드 칩 최대 개수 (12~16)
   /* 1280 데스크톱에서 키워드 바 마지막 줄에 칩 1개만 홀로 남지 않도록 탭별 상한 (15~16개) */
-  const TAB_KW_LIMIT_BY_TAB = { expert: 15, creator: 15, mc: 16, artist: 16, celeb: 16 };
+  const TAB_KW_LIMIT_BY_TAB = { expert: 15, creator: 15, mc: 16, artist: 16, celeb: 16, global: 16 };
 
   const els = {
     hero: $('#hero'),
@@ -238,6 +238,25 @@
       accordions: [
         { key: 'topics', title: '주요 커리어·기록' },
         { key: 'bio', title: '활동·방송 약력' },
+        { key: 'targets', title: '추천 행사' },
+        { key: 'profile', title: '주요 프로필 요약' }
+      ]
+    },
+    global: {
+      subject: '해외 연사', detailLabel: '해외 연사 상세', overviewLabel: '연사 개요', leadLabel: '연사 한 줄 설명',
+      pdfLabel: '인물 소개 PDF 저장', videoTitle: '대표 영상', figureLabel: '대표 영상',
+      ctaSub: '15초 1탭 섭외 요청 · 인물명 자동 입력',
+      alertLabel: '소식 받기', alertSub: '새 소식이 있으면 가장 먼저', alertKicker: '소식', alertTitle: '새 소식 받기',
+      alertBody: '새 소식이 있으면 가장 먼저 알려드리는 소식을 준비하고 있습니다. 그동안은 그랜드마스터클래스 유튜브에서 인물의 공개 영상을 만나보세요.',
+      reviewKicker: '섭외 한 줄 평',
+      printKind: '인물 프로필 · 2026.12', printVideoStat: '대표 영상', printLatest: '최신 영상', printTopics: '강연 주제',
+      printProfile: '주요 프로필 요약', printTop: '대표 영상', printStrengths: '인물의 강점', printContact: '해외 연사 섭외',
+      wizardFind: '어떤 해외 연사를 찾고 계신가요?', wizardPrefill: '선택하신 인물로 섭외 요청을 정리합니다. 6개 질문 · 15초면 끝납니다.',
+      wizardAlt: '비슷한 인물도 함께 살펴보세요', wizardAltAria: '비슷한 인물 추천',
+      wizardInputPlaceholder: '예: 유발 하라리, 노벨상, AI', wizardInputAria: '인물 성함 또는 분야',
+      accordions: [
+        { key: 'topics', title: '강연 주제' },
+        { key: 'bio', title: '주요 이력' },
         { key: 'targets', title: '추천 행사' },
         { key: 'profile', title: '주요 프로필 요약' }
       ]
@@ -409,7 +428,7 @@
 
   /* ------------------------------------------------------------------ */
   /* 3.5 v6.8.2 — 코퍼스 통계(IDF) · 검색 블롭                                 */
-  /*   질의 토큰이 데이터 전체(16,130명 · 6탭)에서 얼마나 희귀한 말인지로 가중한다.   */
+  /*   질의 토큰이 데이터 전체(16,305명 · 6탭)에서 얼마나 희귀한 말인지로 가중한다.   */
   /*   '문화'(흔함) ≪ '조직문화'·'AI'·'트로트'(좁음) — 탭·질의별 하드코딩 없이 자연 가중.  */
   /* ------------------------------------------------------------------ */
   const ENTRY_BLOB_CACHE = new WeakMap();
@@ -1338,7 +1357,7 @@
     const mediaInner = hasVideos
       ? '<img src="' + esc(top[0].thumb) + '" alt="' + esc(e.name) + ' ' + esc(typeCopy(e).figureLabel) + ' 영상 썸네일" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
       : isIndexed(e)
-        ? '<span class="soon-kicker">' + esc(typeLabel(e)) + '</span><span class="soon-title">' + esc(e.name) + '</span><span class="soon-meta">' + esc(cat) + '</span>'
+        ? '<span class="soon-kicker">' + esc(typeLabel(e)) + '</span><span class="soon-title">' + esc(e.name) + '</span><span class="soon-meta">' + (e.country ? esc(e.country) + ' · ' : '') + esc(cat) + '</span>'
         : '<span class="soon-kicker">GMC 2027 · 근본의 귀환</span><span class="soon-title">' + esc(e.name) + '</span><span class="soon-meta">' + esc(scheduleLine(e) || '출연 확정') + '</span>';
 
     return '' +
@@ -1348,8 +1367,8 @@
           (opts.rank ? '<span class="card-rank-badge" aria-label="추천 ' + opts.rank + '위">' + String(opts.rank).padStart(2, '0') + '</span>' : '') +
         '</a>' +
         '<div class="card-body">' +
-          '<p class="card-cat"><span>' + esc(cat) + '</span></p>' +
-          '<h3 class="card-name"><a href="#/speaker/' + encodeURIComponent(e.id) + '">' + esc(e.name) + '</a></h3>' +
+          '<p class="card-cat"><span>' + (e.country ? esc(e.country) + ' · ' : '') + esc(cat) + '</span></p>' +
+          '<h3 class="card-name"><a href="#/speaker/' + encodeURIComponent(e.id) + '">' + esc(e.name) + '</a>' + (e.nameEn ? '<small lang="en" style="display:block;font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:3px">' + esc(e.nameEn) + '</small>' : '') + '</h3>' +
           '<p class="card-bio' + (bio ? '' : ' card-bio--empty') + '">' + esc(bio) + '</p>' +
           '<div class="card-actions">' +
             '<div class="ca-row">' +
@@ -2115,6 +2134,12 @@
       lead: '스포츠 스타와 방송 셀럽 초청을 준비하고 있습니다.',
       desc: '스포츠 스타·감독·해설위원, 방송 셀럽의 강연·행사 초청 섭외를 준비하고 있습니다. 원하시는 종목·분야와 행사 개요를 남겨주시면 맞는 인물을 찾아 제안해 드립니다.',
       fields: ['스포츠 스타', '감독·해설', '방송 셀럽', '동기부여 강연']
+    },
+    global: {
+      no: '07 / 07', en: 'Global Speakers',
+      lead: '한국 무대와 인연이 있는 해외 연사를 소개합니다.',
+      desc: '내한 강연, 국제 포럼, 번역서로 한국과 만난 해외 연사의 초청 섭외를 안내합니다.',
+      fields: ['국제 포럼', '기업 콘퍼런스', '대학 특강', '북토크']
     }
   };
 
@@ -2411,7 +2436,7 @@
       '</button>';
   }
 
-  /* v6.8 — 이름·분야 검색(16,130명 로스터) → 최대 5명 */
+  /* v6.8 — 이름·분야 검색(16,305명 로스터) → 최대 5명 */
   function wizSearchPeople(term, limit) {
     const q = String(term == null ? '' : term).trim().toLowerCase();
     if (!q) return [];
@@ -2476,7 +2501,7 @@
   function wizRecommendHTML() {
     const list = wizRecommendMatches();
     if (!list.length) {
-      return '<p class="wz-pick-hint">분야 칩을 고르거나, 떠오르는 인물 이름을 적어주세요. 16,130명 로스터에서 3~5명을 바로 추천합니다.</p>';
+      return '<p class="wz-pick-hint">분야 칩을 고르거나, 떠오르는 인물 이름을 적어주세요. 16,305명 로스터에서 3~5명을 바로 추천합니다.</p>';
     }
     let head = '';
     if (strOf(WZ.refName)) {
@@ -2508,7 +2533,7 @@
   function wizSpecificStepHTML() {
     return '<p class="wz-kicker">Q1 · 특정 인물 섭외</p>' +
       '<h3 class="wz-q">어떤 분을 찾으시나요?</h3>' +
-      '<p class="wz-q-sub">이름 또는 분야를 입력하면 16,130명 로스터에서 바로 찾아드립니다.</p>' +
+      '<p class="wz-q-sub">이름 또는 분야를 입력하면 16,305명 로스터에서 바로 찾아드립니다.</p>' +
       '<form class="wz-person-form" id="wz-person-form" autocomplete="off">' +
         '<input class="wz-input" id="wz-person-input" type="text" placeholder="예: 고미숙, 임영웅, AI 강연" aria-label="인물 성함 또는 분야" maxlength="60" value="' + esc(WZ.searchTerm) + '">' +
         '<button type="submit" class="wz-btn-primary">찾기 <span aria-hidden="true">→</span></button>' +
@@ -2847,6 +2872,7 @@
       { keys: ['크리에이터', '유튜버', 'creator', '인플루언서'], type: 'creator' },
       { keys: ['전문가', 'expert'], type: 'expert' },
       { keys: ['가수', '공연', 'artist', '뮤지션'], type: 'artist' },
+      { keys: ['해외', 'global', '글로벌'], type: 'global' },
       { keys: ['스포츠', '셀럽', 'celeb'], type: 'celeb' },
       { keys: ['강연자', '스피커', 'speaker', '연사'], type: 'speaker' }
     ];
@@ -3272,7 +3298,7 @@
        유튜브 @micimpacttv 인기순 1,748편 공개 표기 합산 66,755,241 ≈ 6,675만).
        파일을 못 불러오면 검증된 같은 값(HERO_STATS_FALLBACK)으로 그대로 표시한다. */
   const HERO_STATS_FALLBACK = [
-    { label: '네트워크 명사', count: 16130, suffix: '명' },
+    { label: '네트워크 명사', count: 16305, suffix: '명' },
     { label: '누적 강연 청중', count: 1020152, suffix: '명' },
     { label: '기획·제작 콘텐츠', count: 2152, suffix: '편+' },
     { label: '유튜브 누적 조회수', count: 6675, suffix: '만+' }
@@ -3377,7 +3403,7 @@
         }
       }
     } catch (err) { /* about 파일을 못 불러오면 HERO_STATS_FALLBACK 사용 */ }
-    SPEAKERS = (DATA.entries || []); /* v6.5 — 6개 탭 16,130명 전체 로스터 (탭 필터는 matchAll 의 state.tab) */
+    SPEAKERS = (DATA.entries || []); /* v6.5 — 6개 탭 16,305명 전체 로스터 (탭 필터는 matchAll 의 state.tab) */
     CATS = DATA.meta.categories || [];
     CAT_LABEL = {}; CATS.forEach((c) => { CAT_LABEL[c.id] = c.label; });
     ENTRY_TYPES = DATA.meta.entryTypes || [{ type: 'speaker', label: '강연자', status: 'active', count: SPEAKERS.length }];
